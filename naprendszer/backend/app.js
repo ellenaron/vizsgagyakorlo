@@ -11,7 +11,7 @@ export function createApp({ pool }) {
         return res.status(200).json({ Hello: 'World' });
     });
 
-    app.get('/bolygok', (req, res) => {
+    app.get('/api/bolygok', (req, res) => {
         let sql = 'SELECT * FROM bolygok';
 
         pool.query(sql, (err, result) => {
@@ -25,7 +25,7 @@ export function createApp({ pool }) {
         });
     });
 
-    app.delete('/torles', (req, res) => {
+    app.delete('/api/torles', (req, res) => {
         const bolygo_id = req.body.bolygo_id;
 
         let sql = 'DELETE FROM bolygok WHERE bolygo_id = ?';
@@ -45,7 +45,7 @@ export function createApp({ pool }) {
         });
     });
 
-    app.post('/ujbolygo', (req, res) => {
+    app.post('/api/ujbolygo', (req, res) => {
         const kotelezoMezok = {
             bolygo_id: 'Az azonosító',
             neve: 'A név',
@@ -74,6 +74,22 @@ export function createApp({ pool }) {
             return res
                 .status(201)
                 .json({ message: 'Sikeres beszúrás.', result: result });
+        });
+    });
+
+    app.get('/api/tipusok', (req, res) => {
+        let sql = 'SELECT tipus_neve FROM bolygo_tipusok';
+
+        pool.query(sql, (err, result) => {
+            if (err)
+                return res
+                    .status(500)
+                    .json({
+                        err: 'Hiba történt a lekérdezés során.',
+                        message: err,
+                    });
+
+            return res.status(200).json(result);
         });
     });
 
