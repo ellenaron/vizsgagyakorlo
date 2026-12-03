@@ -4,10 +4,11 @@ import Home from './pages/Home';
 import Navbar from './components/Navbar';
 import Bolygok from './pages/Bolygok';
 import Ujbolygo from './pages/Ujbolygo';
+import { ErrMessProvider } from './components/Contexts';
 
 function Layout() {
     return (
-        <div className='h-screen w-screen'>
+        <div className="h-screen w-screen">
             <Navbar />
             <Outlet />
         </div>
@@ -36,7 +37,11 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-    return <RouterProvider router={router} />;
+    return(
+        <ErrMessProvider>
+            <RouterProvider router={router} />
+        </ErrMessProvider>
+    );
 }
 
 export default App;
