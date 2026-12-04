@@ -7,7 +7,7 @@ import UjBolygo from "./pages/UjBolygo";
 
 function Layout() {
     return (
-        <div className="h-screen w-screen">
+        <div className="h-screen w-screen flex flex-col">
             <Navbar />
             <Outlet />
         </div>
