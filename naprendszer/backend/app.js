@@ -12,7 +12,8 @@ export function createApp({ pool }) {
     });
 
     app.get("/api/bolygok", (req, res) => {
-        let sql = "SELECT * FROM bolygok";
+        let sql =
+            "SELECT b.bolygo_id, b.neve, t.tipus_neve, b.tomeg, b.egyenlitori_sugar, b.holdak_szama, b.nap_tavolsag, b.fold_tavolsag, b.leiras, b.url FROM bolygok b INNER JOIN bolygo_tipusok t";
 
         pool.query(sql, (err, result) => {
             if (err)
@@ -62,14 +63,14 @@ export function createApp({ pool }) {
                     .json({ message: `${felirat} megadása kötelező.` });
         }
 
-        let sql = "SELECT MAX(id) AS max_id FROM bolygok";
+        let sql = "SELECT MAX(bolygo_id) AS max_id FROM bolygok";
         pool.query(sql, (err, result) => {
             if (err)
                 return res.status(500).json({
                     err: "Hiba lépett fel a lekérdezéskor.",
                     message: err,
                 });
-            data.id = result.max_id + 1;
+            data.bolygo_id = result[0].max_id + 1;
             sql = "INSERT INTO bolygok SET ?";
             pool.query(sql, data, (err, result) => {
                 if (err)

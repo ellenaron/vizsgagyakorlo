@@ -2,30 +2,28 @@ import React from "react";
 
 function BolygoCard(props) {
     return (
-        <div className="p-4 border-2 border-taupe-200 shadow-sm rounded-md box-border">
-            <h1 className="text-lg font-medium">{props.bolygo.neve}</h1>
-            <hr className="my-2 border border-taupe-200" />
-            <ul className="list-disc list-inside">
+        <div className="bg-taupe-100 p-1 flex flex-col justify-evenly">
+            <div className="flex justify-between items-center bg-mist-500 text-sky-200 px-4 py-3">
+                <h1 className="">{props.bolygo.neve}</h1>
+                <p>{props.bolygo.tipus_neve}</p>
+            </div>
+            <ul className="list-inside space-y-5 p-5">
                 <li>Tömeg: {props.bolygo.tomeg}</li>
                 <li>Egyenlítöri sugara: {props.bolygo.egyenlitori_sugar}</li>
                 <li>Holdak száma: {props.bolygo.holdak_szama}</li>
                 <li>Nap távolság: {props.bolygo.nap_tavolsag}</li>
                 <li>Föld távolság: {props.bolygo.fold_tavolsag}</li>
             </ul>
-            <hr className="my-2 border border-taupe-200" />
-            <p>{props.bolygo.leiras}</p>
-            <hr className="my-2 border border-taupe-200" />
+            <p className="px-5">{props.bolygo.leiras}</p>
             <img
                 src={props.bolygo.url}
                 alt={`Egy kép a ${props.bolygo.neve}-ről.`}
-                className="w-full rounded-md shadow-sm"
+                className="w-full m-5"
             />
-            <hr className="my-2 border border-taupe-200" />
-            <div className="flex justify-end">
-                <button className="bg-red-500 hover:bg-red-600 shadow-sm px-4 py-2 rounded-md text-taupe-100">
-                    Törlés
-                </button>
-            </div>
+            <hr className="border-mist-500" />
+            <button className="mt-5 p-4 border border-mist-500 rounded-sm w-full cursor-pointer hover:bg-mist-500 hover:text-taupe-100">
+                Az odautazáshoz szükséges idő
+            </button>
         </div>
     );
 }

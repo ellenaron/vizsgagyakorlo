@@ -5,7 +5,7 @@ function Bolygok() {
     const [bolygok, setBolygok] = useState([]);
 
     useEffect(() => {
-        const handleDataFetch = async () => {
+        const fetchPlanets = async () => {
             try {
                 const res = await fetch("http://localhost:8080/api/bolygok");
                 if (!res.ok)
@@ -19,10 +19,10 @@ function Bolygok() {
             }
         };
 
-        handleDataFetch();
+        fetchPlanets();
     }, []);
     return (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 overflow-y-auto h-full p-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 overflow-y-auto h-full p-4">
             {bolygok.map((b) => (
                 <BolygoCard key={b.id} bolygo={b} />
             ))}

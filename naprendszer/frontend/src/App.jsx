@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Bolygok from "./pages/Bolygok";
 import UjBolygo from "./pages/UjBolygo";
+import Torles from "./pages/Torles";
 
 function Layout() {
     return (
@@ -30,6 +31,10 @@ const router = createBrowserRouter([
             {
                 path: "ujbolygo",
                 element: <UjBolygo />,
+            },
+            {
+                path: "torles",
+                element: <Torles />,
             },
         ],
     },
