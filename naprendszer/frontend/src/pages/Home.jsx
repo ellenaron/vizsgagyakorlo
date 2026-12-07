@@ -4,7 +4,7 @@ import { Link } from "react-router";
 function Home() {
     return (
         <div
-            className="overflow-y-auto h-full bg-center bg-no-repeat bg-cover m-3 flex flex-col justify-between"
+            className="overflow-y-auto h-full bg-center bg-no-repeat bg-cover m-3 mt-0 flex flex-col justify-between"
             style={{ backgroundImage: `url(${solarsystem})` }}
         >
             <h1 className="text-2xl text-taupe-100 bg-taupe-100/30 p-1 pt-10">

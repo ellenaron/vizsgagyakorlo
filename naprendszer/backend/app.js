@@ -49,12 +49,13 @@ export function createApp({ pool }) {
     app.post("/api/ujbolygo", (req, res) => {
         const kotelezoMezok = {
             neve: "A név",
-            tipus_id: "A tipus azonosító",
+            tipusId: "A tipus azonosító",
             leiras: "A leírás",
             url: "Az url",
         };
 
         const data = req.body;
+        console.log(data)
 
         for (const [mezo, felirat] of Object.entries(kotelezoMezok)) {
             if (!data[mezo])
@@ -70,9 +71,8 @@ export function createApp({ pool }) {
                     err: "Hiba lépett fel a lekérdezéskor.",
                     message: err,
                 });
-            data.bolygo_id = result[0].max_id + 1;
-            sql = "INSERT INTO bolygok SET ?";
-            pool.query(sql, data, (err, result) => {
+            sql = "INSERT INTO bolygok VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+            pool.query(sql, [result[0].max_id + 1, data.neve, data.tipusId, data.tomege, data.sugar, data.holdak, data.napTav, data.foldTav, data.leiras, data.url], (err, result) => {
                 if (err)
                     return res.status(500).json({
                         err: "Hiba lépett fel a beszúráskor.",
@@ -87,7 +87,7 @@ export function createApp({ pool }) {
     });
 
     app.get("/api/tipusok", (req, res) => {
-        let sql = "SELECT tipus_neve FROM bolygo_tipusok";
+        let sql = "SELECT * FROM bolygo_tipusok";
 
         pool.query(sql, (err, result) => {
             if (err)
