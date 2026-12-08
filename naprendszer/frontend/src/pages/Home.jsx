@@ -4,7 +4,7 @@ import { Link } from "react-router";
 function Home() {
     return (
         <div
-            className="overflow-y-auto h-full bg-center bg-no-repeat bg-cover m-3 mt-0 flex flex-col justify-between"
+            className="h-full bg-center bg-no-repeat bg-cover flex flex-col justify-between relative m-5 mt-0"
             style={{ backgroundImage: `url(${solarsystem})` }}
         >
             <h1 className="text-2xl text-taupe-100 bg-taupe-100/30 p-1 pt-10">
@@ -19,7 +19,7 @@ function Home() {
                 </Link>
                 <Link
                     to="/ujbolygo"
-                    className="w-full bg-mist-500 text-taupe-100 p-1 rounded-sm text-center hover:bg-mist-500"
+                    className="w-full bg-mist-500 text-taupe-100 p-1 rounded-sm text-center hover:bg-mist-600"
                 >
                     Új égitest rögzítése
                 </Link>

@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useMessage } from "../context/MessageContext";
+import { useNavigate } from "react-router";
 
 function UjBolygo() {
     const [tipusok, setTipusok] = useState([]);
@@ -11,6 +13,8 @@ function UjBolygo() {
     const [foldTav, setFoldTav] = useState(null);
     const [leiras, setLeiras] = useState(null);
     const [url, setUrl] = useState(null);
+    const { setMessage, setVisible, setMessageType } = useMessage();
+    let navigate = useNavigate();
     useEffect(() => {
         const fetchTypes = async () => {
             try {
@@ -22,7 +26,9 @@ function UjBolygo() {
                 const data = await res.json();
                 setTipusok(data);
             } catch (err) {
-                console.log(err);
+                setMessage(err.message ? err.message : err);
+                setVisible(true);
+                setMessageType("error");
             }
         };
 
@@ -32,7 +38,7 @@ function UjBolygo() {
         try {
             const res = await fetch("http://localhost:8080/api/ujbolygo", {
                 method: "POST",
-                headers: { "Content-Type": "applicatopn/json" },
+                headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     tipusId,
                     neve,
@@ -45,13 +51,19 @@ function UjBolygo() {
                     url,
                 }),
             });
-            if (!res.ok) throw new Error("Hiba lépett fel a feltöltéskor.");
+            if (!res.ok) throw new Error("Hiba lépett fel a feltöltéskor. Státusz: "+res.status);
+            setMessage("Sikeres feltöltés! Státusz: "+res.status)
+            setVisible(true);
+            setMessageType("success");
+            navigate("/")
         } catch (err) {
-            console.log(err);
+            setMessage(err.message ? err.message : err);
+            setVisible(true);
+            setMessageType("error");
         }
     }
     return (
-        <div className="h-full overflow-y-auto p-5 pt-0 space-y-3">
+        <div className="h-full space-y-3">
             <h1 className="text-center text-2xl font-medium">
                 Új égitest rögzítése
             </h1>

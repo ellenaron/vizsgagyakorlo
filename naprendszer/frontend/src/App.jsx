@@ -5,12 +5,17 @@ import Home from "./pages/Home";
 import Bolygok from "./pages/Bolygok";
 import UjBolygo from "./pages/UjBolygo";
 import Torles from "./pages/Torles";
+import { MessageProvider } from "./context/MessageContext";
+import Messagebox from "./components/Messagebox";
 
 function Layout() {
     return (
         <div className="h-screen w-screen flex flex-col">
             <Navbar />
-            <Outlet />
+            <div className="relative flex-1">
+                <Messagebox />
+                <Outlet />
+            </div>
         </div>
     );
 }
@@ -41,7 +46,11 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-    return <RouterProvider router={router} />;
+    return (
+        <MessageProvider>
+            <RouterProvider router={router} />
+        </MessageProvider>
+    );
 }
 
 export default App;

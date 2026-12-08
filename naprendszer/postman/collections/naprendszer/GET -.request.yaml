@@ -1,0 +1,5 @@
+$kind: http-request
+name: GET /
+url: http://localhost:8080/
+method: GET
+order: 1000

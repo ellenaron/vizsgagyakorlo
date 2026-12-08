@@ -13,7 +13,7 @@ export function createApp({ pool }) {
 
     app.get("/api/bolygok", (req, res) => {
         let sql =
-            "SELECT b.bolygo_id, b.neve, t.tipus_neve, b.tomeg, b.egyenlitori_sugar, b.holdak_szama, b.nap_tavolsag, b.fold_tavolsag, b.leiras, b.url FROM bolygok b INNER JOIN bolygo_tipusok t";
+            "SELECT b.bolygo_id, b.neve, t.tipus_neve, b.tomeg, b.egyenlitori_sugar, b.holdak_szama, b.nap_tavolsag, b.fold_tavolsag, b.leiras, b.url FROM bolygok b INNER JOIN bolygo_tipusok t on b.tipus_id = t.tipus_id";
 
         pool.query(sql, (err, result) => {
             if (err)
@@ -55,7 +55,7 @@ export function createApp({ pool }) {
         };
 
         const data = req.body;
-        console.log(data)
+        console.log(req.body);
 
         for (const [mezo, felirat] of Object.entries(kotelezoMezok)) {
             if (!data[mezo])
