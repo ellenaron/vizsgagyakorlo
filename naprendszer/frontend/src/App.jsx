@@ -10,9 +10,9 @@ import Messagebox from "./components/Messagebox";
 
 function Layout() {
     return (
-        <div className="h-screen w-screen flex flex-col">
+        <div className="h-dvh w-full flex flex-col overflow-hidden">
             <Navbar />
-            <div className="relative flex-1">
+            <div className="relative flex-1 min-h-0">
                 <Messagebox />
                 <Outlet />
             </div>

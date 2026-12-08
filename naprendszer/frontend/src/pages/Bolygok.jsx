@@ -5,11 +5,12 @@ import { useMessage } from "../context/MessageContext";
 function Bolygok() {
     const [bolygok, setBolygok] = useState([]);
     const { setMessage, setVisible, setMessageType } = useMessage();
+    const API = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
         const fetchPlanets = async () => {
             try {
-                const res = await fetch("http://localhost:8080/api/bolygok");
+                const res = await fetch(`${API}/api/bolygok`);
                 if (!res.ok)
                     throw new Error(
                         "HTTP hiba történt. Státusz: " + res.status,
@@ -26,10 +27,12 @@ function Bolygok() {
         fetchPlanets();
     }, []);
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 h-full overflow-y-auto m-5 mt-0">
-            {bolygok.map((b) => (
-                <BolygoCard key={b.id} bolygo={b} />
-            ))}
+        <div className="h-full overflow-y-auto p-5 pt-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                {bolygok.map((b) => (
+                    <BolygoCard key={b.id} bolygo={b} />
+                ))}
+            </div>
         </div>
     );
 }

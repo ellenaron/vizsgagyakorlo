@@ -18,7 +18,7 @@ function BolygoCard(props) {
             <img
                 src={props.bolygo.url}
                 alt={`Egy kép a ${props.bolygo.neve}-ről.`}
-                className="w-full m-5"
+                className="aspect-square m-5"
             />
             <hr className="border-mist-500" />
             <button className="mt-5 p-4 border border-mist-500 rounded-sm w-full cursor-pointer hover:bg-mist-500 hover:text-taupe-100">

@@ -1,5 +1,0 @@
-$kind: http-request
-name: GET /tipusok
-url: http://localhost:8080/api/tipusok
-method: GET
-order: 5000

@@ -14,11 +14,12 @@ function UjBolygo() {
     const [leiras, setLeiras] = useState(null);
     const [url, setUrl] = useState(null);
     const { setMessage, setVisible, setMessageType } = useMessage();
+    const API = import.meta.env.VITE_API_URL;
     let navigate = useNavigate();
     useEffect(() => {
         const fetchTypes = async () => {
             try {
-                const res = await fetch("http://localhost:8080/api/tipusok");
+                const res = await fetch(`${API}/api/tipusok`);
                 if (!res.ok)
                     throw new Error(
                         "HTTP hiba történt. Státusz: " + res.status,
@@ -36,7 +37,7 @@ function UjBolygo() {
     });
     async function handleUpload() {
         try {
-            const res = await fetch("http://localhost:8080/api/ujbolygo", {
+            const res = await fetch(`${API}/api/ujbolygo`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -51,11 +52,14 @@ function UjBolygo() {
                     url,
                 }),
             });
-            if (!res.ok) throw new Error("Hiba lépett fel a feltöltéskor. Státusz: "+res.status);
-            setMessage("Sikeres feltöltés! Státusz: "+res.status)
+            if (!res.ok)
+                throw new Error(
+                    "Hiba lépett fel a feltöltéskor. Státusz: " + res.status,
+                );
+            setMessage("Sikeres feltöltés! Státusz: " + res.status);
             setVisible(true);
             setMessageType("success");
-            navigate("/")
+            navigate("/");
         } catch (err) {
             setMessage(err.message ? err.message : err);
             setVisible(true);
@@ -63,7 +67,7 @@ function UjBolygo() {
         }
     }
     return (
-        <div className="h-full space-y-3">
+        <div className="h-full space-y-3 overflow-y-auto p-5 pt-0">
             <h1 className="text-center text-2xl font-medium">
                 Új égitest rögzítése
             </h1>
@@ -76,7 +80,9 @@ function UjBolygo() {
                 >
                     <option value="">-- Válassz --</option>
                     {tipusok.map((t) => (
-                        <option key={t.tipus_id} value={t.tipus_id}>{t.tipus_neve}</option>
+                        <option key={t.tipus_id} value={t.tipus_id}>
+                            {t.tipus_neve}
+                        </option>
                     ))}
                 </select>
             </label>
