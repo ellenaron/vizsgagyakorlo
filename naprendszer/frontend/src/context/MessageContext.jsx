@@ -6,6 +6,7 @@ export function MessageProvider({ children }) {
     const [message, setMessage] = useState(null);
     const [visible, setVisible] = useState(false);
     const [messageType, setMessageType] = useState(null);
+    const [messageId, setMessageId] = useState(0);
 
     return (
         <MessageContext.Provider
@@ -16,6 +17,8 @@ export function MessageProvider({ children }) {
                 setVisible,
                 messageType,
                 setMessageType,
+                messageId,
+                setMessageId
             }}
         >
             {children}

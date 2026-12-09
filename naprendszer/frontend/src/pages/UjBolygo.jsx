@@ -13,16 +13,16 @@ function UjBolygo() {
     const [foldTav, setFoldTav] = useState(null);
     const [leiras, setLeiras] = useState(null);
     const [url, setUrl] = useState(null);
-    const { setMessage, setVisible, setMessageType } = useMessage();
+    const { setMessage, setVisible, setMessageType, messageId, setMessageId } = useMessage();
     const API = import.meta.env.VITE_API_URL;
     let navigate = useNavigate();
     useEffect(() => {
-        const fetchTypes = async () => {
+        async function fetchTypes() {
             try {
                 const res = await fetch(`${API}/api/tipusok`);
                 if (!res.ok)
                     throw new Error(
-                        "HTTP hiba történt. Státusz: " + res.status,
+                        res.message
                     );
                 const data = await res.json();
                 setTipusok(data);
@@ -30,11 +30,12 @@ function UjBolygo() {
                 setMessage(err.message ? err.message : err);
                 setVisible(true);
                 setMessageType("error");
+                setMessageId(id => id + 1);
             }
-        };
+        }
 
         fetchTypes();
-    });
+    }, []);
     async function handleUpload() {
         try {
             const res = await fetch(`${API}/api/ujbolygo`, {
@@ -52,18 +53,21 @@ function UjBolygo() {
                     url,
                 }),
             });
+            const data = await res.json();
             if (!res.ok)
                 throw new Error(
-                    "Hiba lépett fel a feltöltéskor. Státusz: " + res.status,
+                    data.message
                 );
-            setMessage("Sikeres feltöltés! Státusz: " + res.status);
+            setMessage(data.message);
             setVisible(true);
             setMessageType("success");
+            setMessageId(id => id + 1);
             navigate("/");
         } catch (err) {
             setMessage(err.message ? err.message : err);
             setVisible(true);
             setMessageType("error");
+            setMessageId(id => id + 1);
         }
     }
     return (

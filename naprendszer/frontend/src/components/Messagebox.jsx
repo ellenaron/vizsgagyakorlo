@@ -3,20 +3,21 @@ import { useEffect } from "react";
 import { X } from "lucide-react";
 
 function Messagebox() {
-    const { message, visible, setVisible, messageType } = useMessage();
+    const { message, visible, setVisible, messageType, messageId } = useMessage();
 
     const messageStyles = {
         success: "bg-green-300 border-green-400",
         error: "bg-red-300 border-red-400",
-        warning: "bg-yellow-300 border-yellow-400",
         info: "bg-blue-300 border-blue-400",
     };
 
     useEffect(() => {
-        setTimeout(() => {
+        if (!visible) return;
+        const timer = setTimeout(() => {
             setVisible(false);
         }, 5000);
-    });
+        return () => clearTimeout(timer);
+    }, [messageId]);
 
     return (
         <div

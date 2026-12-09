@@ -4,23 +4,24 @@ import { useMessage } from "../context/MessageContext";
 
 function Bolygok() {
     const [bolygok, setBolygok] = useState([]);
-    const { setMessage, setVisible, setMessageType } = useMessage();
+    const { setMessage, setVisible, setMessageType, messageId, setMessageId } = useMessage();
     const API = import.meta.env.VITE_API_URL;
 
     useEffect(() => {
         const fetchPlanets = async () => {
             try {
                 const res = await fetch(`${API}/api/bolygok`);
+                const data = await res.json();
                 if (!res.ok)
                     throw new Error(
-                        "HTTP hiba történt. Státusz: " + res.status,
+                        data.message
                     );
-                const data = await res.json();
                 setBolygok(data);
             } catch (err) {
                 setMessage(err.message ? err.message : err);
                 setVisible(true);
                 setMessageType("error");
+                setMessageId(id => id + 1);
             }
         };
 

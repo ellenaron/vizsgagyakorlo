@@ -27,7 +27,7 @@ export function createApp({ pool }) {
     });
 
     app.delete("/api/torles", (req, res) => {
-        const bolygo_id = req.body.bolygo_id;
+        const bolygo_id = req.body.id;
 
         let sql = "DELETE FROM bolygok WHERE bolygo_id = ?";
         pool.query(sql, [bolygo_id], (err, result) => {
@@ -72,17 +72,32 @@ export function createApp({ pool }) {
                     message: err,
                 });
             sql = "INSERT INTO bolygok VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-            pool.query(sql, [result[0].max_id + 1, data.neve, data.tipusId, data.tomege, data.sugar, data.holdak, data.napTav, data.foldTav, data.leiras, data.url], (err, result) => {
-                if (err)
-                    return res.status(500).json({
-                        err: "Hiba lépett fel a beszúráskor.",
-                        message: err,
-                    });
+            pool.query(
+                sql,
+                [
+                    result[0].max_id + 1,
+                    data.neve,
+                    data.tipusId,
+                    data.tomege,
+                    data.sugar,
+                    data.holdak,
+                    data.napTav,
+                    data.foldTav,
+                    data.leiras,
+                    data.url,
+                ],
+                (err, result) => {
+                    if (err)
+                        return res.status(500).json({
+                            err: "Hiba lépett fel a beszúráskor.",
+                            message: err,
+                        });
 
-                return res
-                    .status(201)
-                    .json({ message: "Sikeres beszúrás.", result: result });
-            });
+                    return res
+                        .status(201)
+                        .json({ message: "Sikeres beszúrás", result: result });
+                },
+            );
         });
     });
 
