@@ -7,7 +7,7 @@ const pool = mysql.createPool({
   user: process.env.DB_USER || "root",
   password: process.env.DB_PASS || "",
   database: process.env.DB_NAME || "test",
-  port: process.env.DB_PORT || "3306"
+  port: process.env.DB_PORT || "3306",
 });
 
 import { createApp } from "./app.js";
