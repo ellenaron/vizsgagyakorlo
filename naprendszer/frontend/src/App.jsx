@@ -9,48 +9,48 @@ import { MessageProvider } from "./context/MessageContext";
 import Messagebox from "./components/Messagebox";
 
 function Layout() {
-    return (
-        <div className="h-dvh w-full flex flex-col overflow-hidden">
-            <Navbar />
-            <div className="relative flex-1 min-h-0">
-                <Messagebox />
-                <Outlet />
-            </div>
-        </div>
-    );
+  return (
+    <div className="h-dvh w-full flex flex-col overflow-hidden">
+      <Navbar />
+      <div className="relative flex-1 min-h-0">
+        <Messagebox />
+        <Outlet />
+      </div>
+    </div>
+  );
 }
 
 const router = createBrowserRouter([
-    {
-        path: "/",
-        element: <Layout />,
-        children: [
-            {
-                index: true,
-                element: <Home />,
-            },
-            {
-                path: "bolygok",
-                element: <Bolygok />,
-            },
-            {
-                path: "ujbolygo",
-                element: <UjBolygo />,
-            },
-            {
-                path: "torles",
-                element: <Torles />,
-            },
-        ],
-    },
+  {
+    path: "/",
+    element: <Layout />,
+    children: [
+      {
+        index: true,
+        element: <Home />,
+      },
+      {
+        path: "bolygok",
+        element: <Bolygok />,
+      },
+      {
+        path: "ujbolygo",
+        element: <UjBolygo />,
+      },
+      {
+        path: "torles",
+        element: <Torles />,
+      },
+    ],
+  },
 ]);
 
 function App() {
-    return (
-        <MessageProvider>
-            <RouterProvider router={router} />
-        </MessageProvider>
-    );
+  return (
+    <MessageProvider>
+      <RouterProvider router={router} />
+    </MessageProvider>
+  );
 }
 
 export default App;
