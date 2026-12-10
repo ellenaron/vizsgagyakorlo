@@ -5,12 +5,13 @@ import UzenetDoboz from "./components/UzenetDoboz";
 import Otthon from "./pages/Otthon";
 import UjZenekar from "./pages/UjZenekar";
 import Zenekarok from "./pages/Zenekarok";
+import { UzenetProvider } from "./context/UzenetContext";
 
 function Layout() {
   return(
-    <div className="h-dvh flex flex-col">
+    <div className="h-dvh flex flex-col overflow-hidden">
       <Navbar />
-      <div className="flex-1 flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col">
         <UzenetDoboz />
         <Outlet />
       </div>
@@ -41,7 +42,9 @@ const router = createBrowserRouter([
 
 function App() {
   return(
-    <RouterProvider router={router} />
+    <UzenetProvider>
+      <RouterProvider router={router} />
+    </UzenetProvider>
   );
 }
 
