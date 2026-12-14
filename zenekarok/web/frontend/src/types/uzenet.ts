@@ -1,5 +1,5 @@
 export type Uzenet = {
-  id: number | null;
-  szoveg: string;
+  id: number;
+  szoveg: string | null;
   tipus: "siker" | "hiba" | "info";
 }

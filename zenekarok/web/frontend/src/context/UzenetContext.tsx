@@ -1,9 +1,9 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import React, { createContext, useContext, useState, type ReactNode } from "react";
 import { type Uzenet } from "../types/uzenet";
 
 type UzenetContextErtek = {
-  uzenet: Uzenet | null;
-  setUzenet: React.Dispatch<React.SetStateAction<Uzenet | null>>;
+  uzenet: Uzenet;
+  setUzenet: React.Dispatch<React.SetStateAction<Uzenet>>;
   megjelenitve: boolean;
   setMegjelenitve: React.Dispatch<React.SetStateAction<boolean>>;
 };
@@ -11,7 +11,7 @@ type UzenetContextErtek = {
 const UzenetContext = createContext<UzenetContextErtek | undefined>(undefined);
 
 export function UzenetProvider({ children }: { children: ReactNode }) {
-  const [uzenet, setUzenet] = useState<Uzenet | null>(null);
+  const [uzenet, setUzenet] = useState<Uzenet>({id: 0, szoveg: null, tipus: "info" });
   const [megjelenitve, setMegjelenitve] = useState<boolean>(false);
 
   return (
