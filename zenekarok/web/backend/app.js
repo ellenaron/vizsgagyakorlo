@@ -14,7 +14,7 @@ export function createApp({ pool }) {
   });
 
   app.get("/api/zenekar", (req, res) => {
-    let sql = "SELECT * FROM zenekarok";
+    let sql = "SELECT z.*, (SELECT stilus_neve FROM stilusok s WHERE id = z.stilus_id) as stilus_nev FROM zenekarok z";
     pool.query(sql, (err, result) => {
       if (err)
         return res

@@ -1,12 +1,6 @@
 import React, { createContext, useContext, useState, type ReactNode } from "react";
 import { type Uzenet } from "../types/uzenet";
-
-type UzenetContextErtek = {
-  uzenet: Uzenet;
-  setUzenet: React.Dispatch<React.SetStateAction<Uzenet>>;
-  megjelenitve: boolean;
-  setMegjelenitve: React.Dispatch<React.SetStateAction<boolean>>;
-};
+import { type UzenetContextErtek } from "../types/uzenetContextErtek";
 
 const UzenetContext = createContext<UzenetContextErtek | undefined>(undefined);
 

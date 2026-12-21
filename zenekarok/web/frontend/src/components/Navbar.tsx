@@ -6,7 +6,7 @@ function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="bg-neutral-400">
+    <nav className="bg-neutral-400 z-50">
       <div className="flex">
         <button
           className="hover:text-taupe-100 p-2 sm:hidden"
@@ -45,6 +45,7 @@ function Navbar() {
         className={`absolute flex-col bg-neutral-400 w-full ${open ? "flex" : "hidden"}`}
       >
         <NavLink
+          onClick={() => setOpen(false)}
           to="/"
           className={({ isActive }) =>
             `text-lg p-2 hover:text-taupe-100 font-bold ${isActive ? "text-taupe-100" : ""}`
@@ -53,6 +54,7 @@ function Navbar() {
           Kezdőoldal
         </NavLink>
         <NavLink
+          onClick={() => setOpen(false)}
           to="/zenekarok"
           className={({ isActive }) =>
             `text-lg p-2 hover:text-taupe-100 font-bold ${isActive ? "text-taupe-100" : ""}`
@@ -61,6 +63,7 @@ function Navbar() {
           A rock zene nagy csapatai
         </NavLink>
         <NavLink
+          onClick={() => setOpen(false)}
           to="/hozzaadasZenekar"
           className={({ isActive }) =>
             `text-lg p-2 hover:text-taupe-100 font-bold ${isActive ? "text-taupe-100" : ""}`
