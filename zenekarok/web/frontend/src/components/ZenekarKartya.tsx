@@ -1,6 +1,20 @@
 import { type ZenekarKartyaProps } from "../types/zenekarKartyaProps";
+import { useUzenet } from "../context/UzenetContext";
 
 function ZenekarKartya({ zenekar }: ZenekarKartyaProps) {
+  const { setUzenet, setMegjelenitve } = useUzenet();
+
+  function calculateAktivEvek() {
+    const temp: string[] = zenekar.aktiv_evek.split("–");
+    if (temp[1] === "napjainkig") temp[1] = String(new Date().getFullYear());
+    setUzenet({
+      id: Date.now(),
+      szoveg: `Az aktív évek száma: ${Number(temp[1]) - Number(temp[0])}`,
+      tipus: "info",
+    });
+    setMegjelenitve(true);
+  }
+
   return (
     <div className="p-1 bg-taupe-100">
       <div className="flex justify-between bg-gray-500 px-3 py-3 text-taupe-100">
@@ -21,7 +35,10 @@ function ZenekarKartya({ zenekar }: ZenekarKartyaProps) {
         />
       </div>
       <hr className="border-neutral-400" />
-      <button className="border border-gray-500 text-gray-500 px-5 py-3 rounded-sm block mx-auto my-3 hover:bg-gray-500 hover:text-taupe-100 cursor-pointer">
+      <button
+        onClick={calculateAktivEvek}
+        className="border border-gray-500 text-gray-500 px-5 py-3 rounded-sm block mx-auto my-3 hover:bg-gray-500 hover:text-taupe-100 cursor-pointer"
+      >
         Aktív évek
       </button>
     </div>

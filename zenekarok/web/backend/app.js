@@ -31,7 +31,7 @@ export function createApp({ pool }) {
       stilus_id: "A stílus",
     };
 
-    const data = req.body;
+    const data = req.body ?? {};
     for (const [mezo, felirat] of Object.entries(kotelezoMezok)) {
       if (!data[mezo])
         return res

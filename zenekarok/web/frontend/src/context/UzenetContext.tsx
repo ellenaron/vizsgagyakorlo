@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { type Uzenet } from "../types/uzenet";
 import { type UzenetContextErtek } from "../types/uzenetContextErtek";
 

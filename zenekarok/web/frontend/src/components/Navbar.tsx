@@ -42,7 +42,7 @@ function Navbar() {
         </div>
       </div>
       <div
-        className={`absolute flex-col bg-neutral-400 w-full ${open ? "flex" : "hidden"}`}
+        className={`absolute flex-col bg-neutral-400 w-full ${open ? "flex" : "hidden"} sm:hidden`}
       >
         <NavLink
           onClick={() => setOpen(false)}

@@ -14,7 +14,6 @@ function Zenekarok() {
       try {
         const res = await fetch(`${API}/zenekar`);
         const data = await res.json();
-        console.log(data);
         if (!res.ok) throw new Error(data.message);
         setZenekarok(data);
       } catch (err) {
